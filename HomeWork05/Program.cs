@@ -62,22 +62,46 @@
 
 // ===== Ваш код =====
 
+using Shop;
+
 Console.OutputEncoding = System.Text.Encoding.UTF8;
-Console.InputEncoding = System.Text.Encoding.UTF8;
+Console.InputEncoding = System.Text.Encoding.Unicode;
 
+//РІВЕНЬ 1.
+ReturnRequest retReq_1 = new ReturnRequest("Навушники", 1200, ReturnReason.WrongItem, 3);
+ReturnRequest retReq_2 = new ReturnRequest("Чайник", 900, ReturnReason.ChangedMind, 20);
+ReturnRequest retReq_3 = new ReturnRequest("Мишка", 600, ReturnReason.Defective, 30);
 
+retReq_1.PrintInfo();
+retReq_2.PrintInfo();
+retReq_3.PrintInfo();
+
+//РІВЕНЬ 2.
+retReq_1.SetManualRefund(1000);
+retReq_1.PrintInfo();
+
+//1.Чому причину повернення зберігаємо в перелічуванні, а не в рядку на кшталт "брак"?
+//    2. Чому PrintInfo виводить причину словом WrongItem, а не числом?
+//    3. Навіщо в switch expression гілка _, якщо всі три причини вже перелічені?
+//    4. (Рівень 2) Чому manualRefund має тип decimal?, а не decimal, де 0 означав би «менеджер суму не змінював»?
+//    5. (Рівень 2) Звідки GetFinalRefund бере суму, якщо менеджер нічого не встановлював?
 
 /*
     ВІДПОВІДІ НА ЧАСТИНУ «ПОЯСНИ»
 
-    1.
+    1. 1.Чому причину повернення зберігаємо в перелічуванні, а не в рядку на кшталт "брак"?
+    Потому что причины возврата - это фиксированные значения и проверять их удобнее по enum константамс
 
-    2.
+    2. Чому PrintInfo виводить причину словом WrongItem, а не числом?
+    Потому что enum автоматически вызывает ToString()
 
-    3.
+    3. Навіщо в switch expression гілка _, якщо всі три причини вже перелічені?
+    На случай, если попадёт не предусмотренное значение
 
-    4.
+    4. (Рівень 2) Чому manualRefund має тип decimal?, а не decimal, де 0 означав би «менеджер суму не змінював»?
+    Потому что 0 - это тоже значение. А null даёт явно понять, что сюда ничего не передано
 
-    5.
+    5. (Рівень 2) Звідки GetFinalRefund бере суму, якщо менеджер нічого не встановлював?
+    Если manualRefund хранит null, оператор ?? возвращает правое значение
 
 */
